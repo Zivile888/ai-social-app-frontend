@@ -1,0 +1,276 @@
+/* ======= Design Tokens ======= */
+:root{
+    /* Base palette from spec */
+    --bg: #E9E3DF;          /* beige */
+    --primary: #FF7A30;     /* orange */
+    --secondary: #465C88;   /* navy */
+    --text: #000000;        /* black */
+
+    /* Accessibility-aware text-on-color */
+    --on-bg: #000000;                 /* text on beige */
+    --on-secondary: #FFFFFF;          /* text on navy */
+    --on-primary: #000000;            /* text on #FF7A30 (AA) */
+
+    /* Optional: darker primary if you want white text on primary */
+    --primary-dark: #CC4400;          /* use with --on-primary-dark = white */
+    --on-primary-dark: #FFFFFF;
+
+    /* Surfaces / borders / shadows */
+    --surface: #F4EFEC;
+    --border: rgba(0,0,0,0.10);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+    --shadow-lg: 0 16px 40px rgba(0,0,0,0.18);
+
+    /* Spacing & radii */
+    --radius: 14px;
+    --radius-lg: 18px;
+
+    /* Motion */
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --dur-fast: 120ms;
+    --dur: 220ms;
+    --dur-slow: 400ms;
+
+    /* Layout */
+    --maxw: 1100px;
+}
+
+/* ======= Base ======= */
+* { box-sizing: border-box; }
+html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--on-bg);
+    font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--secondary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+}
+.section {
+    padding-top: 4rem;   /* pt-16 */
+    padding-bottom: 5rem;/* pb-20 */
+}
+
+/* ======= Typography ======= */
+h1, h2, h3 {
+    color: var(--text);
+    font-weight: 800; /* headings bold black */
+    letter-spacing: -0.012em;
+    margin: 0 0 .75rem;
+}
+h1 { font-size: clamp(2rem, 3.6vw, 2.75rem); }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.subheading {
+    color: var(--secondary);
+    font-weight: 600;
+}
+
+/* ======= Card ======= */
+.card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.card:hover{
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: var(--shadow-md);
+}
+
+/* ======= Buttons ======= */
+.btn{
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: .5rem;
+    border-radius: 999px;
+    padding: .7rem 1.1rem;
+    font-weight: 700;
+    border: 2px solid transparent;
+    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+    cursor: pointer;
+    text-align: center;
+}
+.btn:active { transform: translateY(1px) scale(.99); }
+
+/* Primary (accessible): black text on orange #FF7A30 */
+.btn-primary{
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 4px 14px rgba(255,122,48,.25);
+}
+.btn-primary:hover{
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(255,122,48,.35);
+}
+
+/* Primary variant if you insist on white text */
+.btn-primary--whiteText{
+    background: var(--primary-dark); /* #CC4400 */
+    color: var(--on-primary-dark);
+    box-shadow: 0 4px 14px rgba(204,68,0,.25);
+}
+.btn-primary--whiteText:hover{ box-shadow: 0 8px 24px rgba(204,68,0,.35); }
+
+/* Secondary: outline navy → hover fill navy with white text */
+.btn-secondary{
+    background: transparent;
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+.btn-secondary:hover{
+    background: var(--secondary);
+    color: var(--on-secondary);
+    box-shadow: 0 6px 20px rgba(70,92,136,.35);
+}
+
+/* Subtle icon-only or accent */
+.btn-ghost{
+    background: transparent;
+    color: var(--text);
+    border-color: transparent;
+}
+.btn-ghost:hover{
+    background: rgba(0,0,0,0.06);
+}
+
+/* ======= Inputs / Forms ======= */
+.input, textarea{
+    width: 100%;
+    background: #fff;
+    color: var(--text);
+    border: 2px solid transparent;
+    outline: none;
+    padding: .85rem 1rem;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--border);
+    transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.input::placeholder, textarea::placeholder { color: rgba(0,0,0,.45); }
+.input:focus, textarea:focus{
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(70,92,136,.20);
+}
+
+/* Input group */
+.field{ display:grid; gap:.5rem; margin-bottom:1rem; }
+.label{ font-weight:700; color: var(--text); }
+
+/* ======= Navbar (sticky) ======= */
+.navbar{
+    position: sticky; top:0; z-index: 50;
+    background: var(--secondary);
+    color: var(--on-secondary);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 8px 16px rgba(0,0,0,.12);
+}
+.navbar .inner{
+    max-width: var(--maxw); margin: 0 auto; padding: .75rem 1.25rem;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+}
+.navlinks{ display:flex; gap:1rem; align-items:center; }
+.navlink{
+    color: var(--on-secondary); font-weight:700; padding:.5rem .75rem; border-radius: 999px; position:relative;
+    transition: transform var(--dur-fast) var(--ease);
+}
+.navlink:hover{ transform: translateY(-1px); }
+.navlink:hover::after{
+    content:""; position:absolute; left:10px; right:10px; bottom:6px; height:3px; border-radius:2px;
+    background: var(--primary); /* orange accent as underline, not text color */
+    opacity:.9;
+}
+
+/* ======= Badges / Pills ======= */
+.badge{
+    display:inline-flex; align-items:center; gap:.4rem;
+    background: #fff; color: var(--text); border:1px solid var(--border);
+    padding:.35rem .6rem; border-radius: 999px; font-weight:700;
+}
+.badge--accent{ background: var(--primary); color: var(--on-primary); }
+
+/* ======= Modal ======= */
+.modal-backdrop{
+    position: fixed; inset:0; background: rgba(0,0,0,.45);
+    display:none; align-items:center; justify-content:center; padding: 1.25rem;
+}
+.modal-backdrop.show{ display:flex; }
+.modal{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-lg);
+    width:min(720px, 100%); padding:1.25rem; box-shadow: var(--shadow-lg);
+    animation: fadeUp .35s var(--ease);
+}
+
+/* ======= Animations ======= */
+@keyframes fadeUp{
+    from{ opacity:0; transform: translateY(12px); }
+    to{ opacity:1; transform: translateY(0); }
+}
+.fade-in-up{ animation: fadeUp .45s var(--ease) both; }
+
+@keyframes pulseSoft{
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+.pulse{ animation: pulseSoft 1.2s ease-in-out infinite; }
+
+.hover-lift{ transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.hover-lift:hover{ transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+}
+
+/* ======= Page Patterns ======= */
+
+/* Post card grid */
+.grid{
+    display:grid; gap:1rem;
+    grid-template-columns: repeat(1, minmax(0,1fr));
+}
+@media (min-width: 700px){
+    .grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (min-width: 1000px){
+    .grid{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+
+/* Comment item */
+.comment{
+    display:grid; grid-template-columns: 40px 1fr; gap:.75rem; align-items:start;
+}
+.avatar{
+    width:40px; height:40px; border-radius:50%; background:#fff; border:1px solid var(--border);
+}
+
+/* Chat bubbles */
+.chat{
+    display:flex; flex-direction:column; gap:.5rem;
+}
+.bubble{
+    max-width: 70%;
+    padding:.6rem .85rem; border-radius: 16px;
+    box-shadow: var(--shadow-sm); background:#fff; border:1px solid var(--border);
+}
+.bubble.me{
+    margin-left:auto; background: var(--primary); color: var(--on-primary);
+}
+
+/* Poke indicator */
+.poke-dot{
+    width:10px; height:10px; border-radius:999px; background: var(--primary);
+    box-shadow: 0 0 0 0 rgba(255,122,48,.6); animation: pokePulse 1.8s infinite;
+}
+@keyframes pokePulse{
+    0% { box-shadow: 0 0 0 0 rgba(255,122,48,.6); }
+    70%{ box-shadow: 0 0 0 12px rgba(255,122,48,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(255,122,48,0); }
+}

@@ -1,0 +1,24 @@
+// paskaita30072025/src/store/useAuthStore.js
+
+import { create } from "zustand";
+
+const useAuthStore = create((set) => ({
+    token: localStorage.getItem("token") || null,
+    user: JSON.parse(localStorage.getItem("user")) || null,
+
+    login: (token, user) => {
+        console.log("Logging in:", user);
+        localStorage.setItem("token", token);
+        localStorage.setItem("user", JSON.stringify(user));
+        set({ token, user });
+    },
+
+    logout: () => {
+        console.log("Logging out");
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        set({ token: null, user: null });
+    },
+}));
+
+export default useAuthStore;
